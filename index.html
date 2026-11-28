@@ -486,7 +486,7 @@ function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/10
   v3.set(nx,(intro?ny:hop),nz);sc3.setScalar(scl*(intro?Math.min(1,k*1.5+.2):1));m4.compose(v3,q,sc3);mesh.setMatrixAt(i,m4)}
  mesh.instanceMatrix.needsUpdate=true;
  /* camera */
- if(f.lot){if(f.brand&&lotCenter[f.brand]){const c=lotCenter[f.brand];const d=Math.max(c.w/.5,c.h*2.4)+16;camP.set(c.x+3,d*.8,c.z+d*.6);camL.set(c.x,0,c.z)}else{const a=lotCenter.__all;const d=Math.max(a.w/.62,a.h*1.8);camP.set(0,d*.8,d*.6);camL.set(0,0,0)}}
+ if(f.lot){if(f.brand&&lotCenter[f.brand]){const c=lotCenter[f.brand];const d=Math.max(c.w/.5,c.h*2.4)+16;camP.set(c.x+3,d*.8,c.z+d*.6);camL.set(c.x,0,c.z)}else{const a=lotCenter.__all;const d=Math.max(a.w/.56,a.h*2.05);camP.set(2,d*.8,d*.6+a.h*.1);camL.set(2,0,a.h*.1)}}
  else{camP.set(0,95,78);camL.set(0,0,2)}
  if(mob()){camP.multiplyScalar(1.45)}
  const ck=Math.min(1,dt*2.2);cP.lerp(camP,ck);cL.lerp(camL,ck);

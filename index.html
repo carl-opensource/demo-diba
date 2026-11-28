@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gruppo Di.Ba · 50 anni (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per Gruppo Di.Ba, realizzata da CarlHost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F3F5F6;--paper2:#E7EBED;--ink:#101418;--steel:#9AA4AB;--red:#D0262D;--red2:#A91D23;--line:rgba(16,20,24,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Familjen Grotesk",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+.d{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:.88;text-transform:none}
+.demo{background:var(--ink);color:#c9d0d4;font-size:12.5px;text-align:center;padding:7px 14px}
+.demo b{color:#fff}.demo a{color:#ff8a8f}
+.top{position:sticky;top:0;z-index:40;background:rgba(243,245,246,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1360px;margin:0 auto;padding:12px clamp(16px,3.5vw,40px);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:6px;background:var(--red);display:block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px 7px 7px 7px;border:2px solid #fff;border-radius:2px}
+.logo b{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;letter-spacing:.01em}
+.links{display:flex;gap:4px;align-items:center}
+.links a{text-decoration:none;font-size:14.5px;padding:9px 12px;border-radius:8px}
+.links a:hover{background:var(--paper2)}
+.links .wa{background:var(--red);color:#fff;font-weight:600}.links .wa:hover{background:var(--red2)}
+@media(max-width:880px){.links a:not(.wa){display:none}}
+
+.hero{max-width:1360px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,3.5vw,40px) 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:20px;align-items:center}
+.hero h1{font-size:clamp(64px,9vw,150px)}
+.hero h1 span{display:block;color:var(--red)}
+.hero p{margin-top:20px;font-size:clamp(16px,1.3vw,19px);max-width:460px;color:#3a434a}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid transparent}
+.btn.r{background:var(--red);color:#fff}.btn.r:hover{background:var(--red2)}
+.btn.k{border-color:var(--ink)}.btn.k:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+.city{position:relative;height:min(660px,76vh);min-height:440px}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tg{position:absolute;transform:translate(-50%,-100%);font-family:"Big Shoulders Display";font-weight:800;font-size:15px;white-space:nowrap;padding-bottom:6px;transition:opacity .4s}
+.tg small{display:block;font-family:"Familjen Grotesk";font-weight:500;font-size:11.5px;color:#56616a;text-align:center}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:10px 13px;font-size:13px;opacity:0;transition:opacity .15s;min-width:170px;z-index:2}
+.tip b{font-family:"Big Shoulders Display";font-size:20px;font-weight:800;display:block;margin-bottom:4px}
+.tip div{display:flex;justify-content:space-between;gap:14px}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.city{height:440px}}
+
+.scrub{max-width:1360px;margin:0 auto;padding:10px clamp(16px,3.5vw,40px) 0}
+.scrub .bar{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.year{font-family:"Big Shoulders Display";font-weight:900;font-size:44px;line-height:1;min-width:92px;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--paper2);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 1px var(--red)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff}
+.legend{display:flex;gap:14px;font-size:13px;color:#56616a;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.event{font-size:14.5px;color:#3a434a;margin-top:10px;min-height:22px}
+.event b{color:var(--ink)}
+@media(max-width:700px){.scrub .bar{grid-template-columns:1fr}.year{font-size:36px}}
+
+.sec{max-width:1360px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,3.5vw,40px)}
+.sec h2{font-size:clamp(52px,7vw,110px)}
+.lead{margin-top:16px;max-width:600px;font-size:clamp(16px,1.3vw,18.5px);color:#3a434a}
+/* timeline */
+.tl{margin-top:50px;display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:0;overflow-x:auto;border-top:2px solid var(--ink);-webkit-overflow-scrolling:touch}
+.st{padding:18px 18px 10px 0;border-right:1px solid var(--line);min-width:150px}
+.st .y{font-family:"Big Shoulders Display";font-weight:900;font-size:40px;line-height:1}
+.st h3{font-size:15.5px;margin:8px 0 6px;font-weight:700}
+.st p{font-size:14px;color:#4b555d}
+.st.now .y{color:var(--red)}
+/* brands */
+.brands{margin-top:46px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.br{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.br:hover{border-color:var(--ink);transform:translateY(-2px)}
+.br .n{display:flex;justify-content:space-between;align-items:baseline}
+.br .n b{font-family:"Big Shoulders Display";font-weight:800;font-size:24px}
+.br .n span{font-size:13px;color:#56616a}
+.seg{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--paper2)}
+.seg i{display:block;height:100%}
+.br .c{display:flex;gap:12px;font-size:12.5px;color:#56616a}
+/* cities */
+.cities{margin-top:46px;display:flex;flex-wrap:wrap;gap:0;border-top:2px solid var(--ink)}
+.ct{flex:1 1 200px;padding:20px 18px 22px 0;border-bottom:1px solid var(--line)}
+.ct b{font-family:"Big Shoulders Display";font-weight:800;font-size:clamp(34px,3.4vw,50px);display:block;line-height:1}
+.ct span{font-size:14px;color:#56616a}
+.wa-band{background:var(--red);color:#fff}
+.wa-band .sec{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center;padding-top:clamp(70px,8vw,110px);padding-bottom:clamp(70px,8vw,110px)}
+.wa-band .lead{color:#ffd9da}
+.form{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,28px)}
+.form label{display:block;font-size:13px;color:#56616a;margin-bottom:6px}
+.form select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font:inherit;margin-bottom:14px}
+.bub{background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:13px 15px;font-size:15px;margin-bottom:16px}
+@media(max-width:900px){.wa-band .sec{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#9aa4ab;font-size:13.5px}
+footer .in{max-width:1360px;margin:0 auto;padding:42px clamp(16px,3.5vw,40px);display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between}
+footer b{color:#fff}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo di restyling</b> non ufficiale per Gruppo Di.Ba, realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Numeri e storia dal sito attuale.</div>
+<header class="top"><div class="in">
+  <a class="logo" href="#top"><i></i><b>Gruppo Di.Ba</b></a>
+  <nav class="links" aria-label="Principale"><a href="#storia">50 anni</a><a href="#marchi">Marchi</a><a href="#sedi">Città</a><a href="tel:+39072143311">0721 43311</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <h1 class="d rv">50 anni,<span>2041 auto.</span></h1>
+    <p class="rv">Dal 1976 le famiglie Di Luca e Baronciani portano i motori tra Marche e Romagna. Oggi Gruppo Di.Ba ha online più di duemila auto nuove, usate e km 0, di oltre venti marchi.</p>
+    <div class="cta rv">
+      <a class="btn r" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a>
+      <a class="btn k" href="#marchi">Sfoglia per marchio</a>
+    </div>
+  </div>
+  <div class="city rv" aria-label="Lo stock per marchio, in 3D">
+    <canvas id="gl"></canvas><div class="tags" id="tags" aria-hidden="true"></div><div class="tip" id="tip"></div>
+  </div>
+</section>
+<div class="scrub">
+  <div class="bar">
+    <div class="year" id="yr" aria-live="polite">2026</div>
+    <input type="range" id="range" min="1976" max="2026" value="2026" aria-label="Anno: guarda come è cresciuto il gruppo">
+    <div class="legend"><span><i style="background:#101418"></i>Nuove</span><span><i style="background:#9AA4AB"></i>Usate</span><span><i style="background:#D0262D"></i>Km 0</span></div>
+  </div>
+  <p class="event" id="ev">Trascina gli anni: ogni torre è un marchio, ogni mattone quattro auto.</p>
+</div>
+
+<section class="sec" id="storia">
+  <h2 class="d rv">Sempre in movimento.</h2>
+  <p class="lead rv">Una concessionaria FIAT a Pesaro nel 1976, un gruppo con sedi tra Marche e Romagna cinquant'anni dopo.</p>
+  <div class="tl rv" id="tl"></div>
+</section>
+
+<section class="sec" id="marchi" style="padding-top:0">
+  <h2 class="d rv">Trova il tuo marchio.</h2>
+  <p class="lead rv">Quante auto ci sono oggi, divise tra nuove, usate e km 0. Tocca un marchio e chiedi su WhatsApp cosa è disponibile.</p>
+  <div class="brands" id="brands"></div>
+</section>
+
+<section class="sec" id="sedi" style="padding-top:0">
+  <h2 class="d rv">Tra Marche e Romagna.</h2>
+  <div class="cities rv">
+    <div class="ct"><b>Pesaro</b><span>dove tutto è iniziato, nel 1976</span></div>
+    <div class="ct"><b>Ancona</b><span>BMW, MINI e DS</span></div>
+    <div class="ct"><b>Rimini</b><span>Toyota e MG</span></div>
+    <div class="ct"><b>Civitanova Marche</b><span>Jaguar e Land Rover</span></div>
+    <div class="ct"><b>Forlì</b><span>BYD, Via Antico Acquedotto 3</span></div>
+    <div class="ct"><b>Jesi</b><span>Changan</span></div>
+  </div>
+</section>
+
+<section class="wa-band" id="whatsapp">
+  <div class="sec">
+    <div><h2 class="d">Chiedi, ti rispondiamo su WhatsApp.</h2><p class="lead">Scegli il marchio e cosa cerchi: il messaggio arriva al WhatsApp Business di Gruppo Di.Ba. Per tutto il resto c'è lo 0721 43311.</p></div>
+    <div class="form">
+      <label for="fb">Marchio</label><select id="fb"></select>
+      <label for="ft">Cerco</label><select id="ft"><option>un'auto nuova</option><option>un'auto usata</option><option>un'auto km 0</option><option>un appuntamento in officina</option><option>una valutazione della mia auto</option></select>
+      <div class="bub" id="bub"></div>
+      <a class="btn r" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><div><b>Di.Ba. S.p.A.</b><br>Pesaro · 0721 43311</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<script>
+/* name, year joined (null = oggi), nuove, usate, km0 */
+const B=[["BMW",2003,200,147,30],["Fiat",1976,136,83,45],["Jeep",2006,114,65,17],["Toyota",2018,16,66,26],["Mini",2003,32,65,0],["MG",2021,69,1,38],["Nissan",2003,33,37,28],["Land Rover",2021,19,61,3],["Hyundai",null,46,27,8],["BYD",2024,70,9,2],["Alfa Romeo",1997,42,9,20],["Lancia",1997,44,21,3],["Fiat Professional",1976,11,6,28],["DR",null,14,9,0],["DS",2018,10,6,3],["KGM",null,13,0,0],["Toyota Professional",2018,8,3,0],["Jaguar",2021,0,9,0],["Smart",2006,6,1,1],["Lexus",null,4,1,1],["Geely",2024,6,0,0],["Xpeng",2024,5,0,0],["Changan",2024,4,0,0],["Leapmotor",null,3,0,0],["Abarth",null,2,1,0]];
+const EV=[[1976,"Nasce Di.Ba.","Le famiglie Di Luca e Baronciani fondano la concessionaria di Pesaro con FIAT e FIAT Professional."],[1997,"Apertura degli scenari","Pesaro accoglie Alfa Romeo e Lancia."],[2003,"Cambio di marcia","Pesaro acquisisce Nissan, Ancona BMW e MINI."],[2006,"Nuovi orizzonti","A Pesaro arrivano Mercedes-Benz, smart e Jeep."],[2018,"La svolta tech","DMS unico e officina prenotata dal BDC. Rimini acquisisce Toyota, Ancona sceglie DS."],[2021,"Sempre in movimento","Civitanova Marche acquisisce Jaguar e Land Rover, Rimini MG."],[2024,"Nuove energie","Entrano BYD, Xpeng, Geely e Changan."],[2026,"Cinquant'anni","Il gruppo celebra 50 anni di storia."]];
+window.__B=B;
+/* timeline */
+document.getElementById("tl").innerHTML=EV.map(([y,t,d],i)=>`<div class="st${i===EV.length-1?" now":""}"><div class="y">${y}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
+/* brand cards */
+document.getElementById("brands").innerHTML=B.map(([n,y,a,u,k])=>{const t=a+u+k;return `<a class="br rv" href="#whatsapp" data-b="${n}"><div class="n"><b>${n}</b><span>${t} auto</span></div><div class="seg"><i style="width:${a/t*100}%;background:#101418"></i><i style="width:${u/t*100}%;background:#9AA4AB"></i><i style="width:${k/t*100}%;background:#D0262D"></i></div><div class="c"><span>${a} nuove</span><span>${u} usate</span><span>${k} km 0</span></div></a>`}).join("");
+/* whatsapp */
+const fb=document.getElementById("fb"),ft=document.getElementById("ft");fb.innerHTML=B.map(b=>`<option>${b[0]}</option>`).join("");
+function upd(){const t=`Salve, cerco ${ft.value} ${ft.selectedIndex<3?"marca "+fb.value:"per la mia "+fb.value}. Potete aiutarmi?`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/390721433125?text="+encodeURIComponent(t);}
+fb.onchange=ft.onchange=upd;upd();
+document.addEventListener("click",e=>{const a=e.target.closest(".br");if(a){fb.value=a.dataset.b;upd();}});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+/* year */
+const range=document.getElementById("range"),yr=document.getElementById("yr"),ev=document.getElementById("ev");
+window.__year=2026;
+function setYear(y,silent){window.__year=y;yr.textContent=y;range.value=y;const e=[...EV].reverse().find(x=>x[0]<=y);if(!silent&&e)ev.innerHTML=`<b>${e[0]}, ${e[1]}.</b> ${e[2]}`;}
+range.addEventListener("input",()=>{window.__auto=false;setYear(+range.value);});
+window.__setYear=setYear;
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=document.getElementById("gl"),tags=document.getElementById("tags"),tip=document.getElementById("tip");
+let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){}
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0xbcc6cc,1.6));
+const sun=new THREE.DirectionalLight(0xffffff,1.9);sun.position.set(14,26,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:80});scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShadowMaterial({opacity:.12}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(60,60,0xc9d1d6,0xdde3e6);grid.position.y=.001;scene.add(grid);
+
+const B=window.__B;const PER=4;const COLS=5;const GAP=3.1;const S=1.08;
+const totalBlocks=B.reduce((s,b)=>s+Math.ceil((b[2]+b[3]+b[4])/PER),0);
+const geo=new THREE.BoxGeometry(.5,.32,.5);
+const mat=new THREE.MeshStandardMaterial({roughness:.55,metalness:.05});
+const mesh=new THREE.InstancedMesh(geo,mat,totalBlocks);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
+const colN=new THREE.Color(0x101418),colU=new THREE.Color(0x9AA4AB),colK=new THREE.Color(0xD0262D);
+const towers=[];let id=0;
+B.forEach((b,i)=>{
+ const r=Math.floor(i/COLS),c=i%COLS;const x=(c-(COLS-1)/2)*GAP,z=(r-2.4)*GAP;
+ const n=Math.ceil(b[2]/PER),u=Math.ceil(b[3]/PER),k=Math.ceil(b[4]/PER);
+ const seq=[...Array(n).fill(colN),...Array(u).fill(colU),...Array(k).fill(colK)];
+ const t={b,x,z,start:id,count:seq.length,h:0,target:1,layers:Math.ceil(seq.length/4)};
+ seq.forEach((col,j)=>{mesh.setColorAt(id,col);id++;});
+ towers.push(t);
+});
+mesh.instanceColor.needsUpdate=true;
+const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),p=new THREE.Vector3();
+const OFF=[[-.27,-.27],[.27,-.27],[-.27,.27],[.27,.27]];
+function layout(){
+ towers.forEach(t=>{for(let j=0;j<t.count;j++){const layer=Math.floor(j/4),o=OFF[j%4];
+  const vis=Math.min(1,Math.max(0,t.h*t.layers-layer));
+  p.set(t.x+o[0]*S,.16+layer*.34*S,t.z+o[1]*S);sc.setScalar(vis<.001?0.0001:1);sc.y=vis<.001?0.0001:vis;p.y=.16*sc.y+layer*.34*S;
+  m4.compose(p,q,sc);mesh.setMatrixAt(t.start+j,m4);}});
+ mesh.instanceMatrix.needsUpdate=true;
+}
+/* labels for the biggest towers */
+towers.forEach((t,i)=>{if(i<10){const el=document.createElement("div");el.className="tg";el.innerHTML=`${t.b[0]}<small>${t.b[2]+t.b[3]+t.b[4]}</small>`;tags.appendChild(el);t.el=el;}});
+/* hover */
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(-9,-9);let hover=null;
+canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*2-1;mouse.y=-(e.clientY-r.top)/r.height*2+1;tip.style.left=(e.clientX-r.left+16)+"px";tip.style.top=(e.clientY-r.top+16)+"px";});
+canvas.addEventListener("pointerleave",()=>{mouse.set(-9,-9);});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);const a=w/h,v=w<560?13:11.5;cam.left=-v*a;cam.right=v*a;cam.top=v;cam.bottom=-v;cam.updateProjectionMatrix();}
+addEventListener("resize",resize);resize();
+let ang=.78,auto=!reduce;window.__auto=auto;
+let year=reduce?2026:1975;const clock=new THREE.Clock();let tAuto=0;
+const v=new THREE.Vector3();
+function frame(){
+ const dt=Math.min(.05,clock.getDelta());
+ if(window.__auto&&!reduce){tAuto+=dt;year=Math.min(2026,1975+tAuto*7);window.__setYear(Math.floor(year),false);if(year>=2026)window.__auto=false;}
+ else year=window.__year;
+ towers.forEach(t=>{const yj=t.b[1]||2026;const tgt=yj<=year?1:0;t.h+=(tgt-t.h)*(reduce?1:.06);});
+ layout();
+ if(!reduce)ang+=dt*.05;
+ const R=40;cam.position.set(Math.sin(ang)*R,30,Math.cos(ang)*R);cam.lookAt(0,2.2,0);
+ ray.setFromCamera(mouse,cam);const hit=ray.intersectObject(mesh)[0];
+ const nh=hit?towers.find(t=>hit.instanceId>=t.start&&hit.instanceId<t.start+t.count&&t.h>.5):null;
+ if(nh!==hover){hover=nh;if(hover){const [n,y,a,u,k]=hover.b;tip.innerHTML=`<b>${n}</b><div><span><i style="background:#fff"></i>Nuove</span><span>${a}</span></div><div><span><i style="background:#9AA4AB"></i>Usate</span><span>${u}</span></div><div><span><i style="background:#D0262D"></i>Km 0</span><span>${k}</span></div><div style="margin-top:4px;color:#9aa4ab"><span>Nel gruppo dal</span><span>${y||"oggi"}</span></div>`;tip.style.opacity=1;}else tip.style.opacity=0;}
+ towers.forEach(t=>{if(!t.el)return;v.set(t.x,.34*S*t.layers*t.h+.4,t.z).project(cam);t.el.style.left=((v.x*.5+.5)*canvas.clientWidth)+"px";t.el.style.top=((-v.y*.5+.5)*canvas.clientHeight)+"px";t.el.style.opacity=t.h>.6?1:0;});
+ renderer.render(scene,cam);requestAnimationFrame(frame);
+}
+frame();
+}
+</script>
+</body>
+</html>

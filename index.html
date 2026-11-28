@@ -209,7 +209,7 @@ scene.add(new THREE.HemisphereLight(0xffffff,0xbcc6cc,1.6));
 const sun=new THREE.DirectionalLight(0xffffff,1.9);sun.position.set(14,26,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:80});scene.add(sun);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShadowMaterial({opacity:.12}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const grid=new THREE.GridHelper(60,60,0xc9d1d6,0xdde3e6);grid.position.y=.001;scene.add(grid);
+const grid=new THREE.GridHelper(160,160,0xc9d1d6,0xdde3e6);grid.position.y=.001;scene.add(grid);
 
 const B=window.__B;const PER=4;const COLS=5;const GAP=3.1;const S=1.08;
 const totalBlocks=B.reduce((s,b)=>s+Math.ceil((b[2]+b[3]+b[4])/PER),0);
@@ -219,7 +219,7 @@ const mesh=new THREE.InstancedMesh(geo,mat,totalBlocks);mesh.castShadow=true;mes
 const colN=new THREE.Color(0x101418),colU=new THREE.Color(0x9AA4AB),colK=new THREE.Color(0xD0262D);
 const towers=[];let id=0;
 B.forEach((b,i)=>{
- const r=Math.floor(i/COLS),c=i%COLS;const x=(c-(COLS-1)/2)*GAP,z=(r-2.4)*GAP;
+ const r=Math.floor(i/COLS),c=i%COLS;const x=(c-(COLS-1)/2)*GAP,z=(r-2)*GAP;
  const n=Math.ceil(b[2]/PER),u=Math.ceil(b[3]/PER),k=Math.ceil(b[4]/PER);
  const seq=[...Array(n).fill(colN),...Array(u).fill(colU),...Array(k).fill(colK)];
  const t={b,x,z,start:id,count:seq.length,h:0,target:1,layers:Math.ceil(seq.length/4)};
